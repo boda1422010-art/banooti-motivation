@@ -3,36 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بنوتي 💖 | جدولك وتحفيزك</title>
+<title>بنوتي 💖</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ff5da2,#ff8ec4,#c084fc,#a5b4fc);color:#4a1030}
-header{text-align:center;padding:25px 15px 5px}
-header h1{font-size:46px;margin:0}
-header p{font-weight:bold}
+header{text-align:center;padding:30px 15px 5px}
+header h1{font-size:52px;margin:0}
 .live{max-width:680px;margin:15px auto;background:white;border-radius:30px;padding:25px;text-align:center;box-shadow:0 15px 30px rgba(0,0,0,.2);border:4px solid #ff2e88}
-.live h2{font-size:30px;margin:12px 0 5px;line-height:1.4}
-.live .timer{font-size:40px;font-weight:900;color:#7c3aed}
-.live .next{font-size:18px}
+.live h2{font-size:30px;margin:12px 0 5px;line-height:1.5}
+.live .timer{font-size:34px;font-weight:900;color:#7c3aed;line-height:1.4}
+.live .next{font-size:18px;line-height:1.6}
 .progress{height:14px;background:#ffe0ee;border-radius:999px;overflow:hidden;margin:15px 0}
 .progress div{height:100%;background:linear-gradient(90deg,#ff2e88,#a855f7);width:0%}
 .one-card{max-width:680px;margin:15px auto;background:white;border-radius:30px;padding:30px 22px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.one-card .tag{display:inline-block;background:#ff2e88;color:white;padding:6px 18px;border-radius:999px;font-weight:bold}
-.one-card h3{font-size:29px;line-height:1.7;min-height:90px}
+.one-card h3{font-size:30px;line-height:1.7;min-height:90px}
 button{border:none;padding:13px 22px;border-radius:999px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
-.pink{background:#ff2e88;color:white}.purple{background:#7c3aed;color:white}
+.pink{background:#ff2e88;color:white}
 table{max-width:680px;margin:0 auto 20px;background:white;border-radius:20px;overflow:hidden;border-collapse:collapse;width:94%}
-td,th{padding:10px;text-align:center;border-bottom:1px solid #eee;font-size:14px;line-height:1.5}
+td,th{padding:12px;text-align:center;border-bottom:1px solid #eee;font-size:15px;line-height:1.5}
 th{background:#ff2e88;color:white} tr.active{background:#ffe0f2;font-weight:bold}
-.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px}
-.tabs button{background:white}.tabs button.active{background:#ff2e88;color:white}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:0 18px 30px;max-width:1100px;margin:auto}
-.card{background:white;padding:18px;border-radius:20px;font-size:17px;line-height:1.7}
 footer{text-align:center;padding:15px;font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>💖 بنوتي 💖</h1><p id="dateNow"></p><p>جدول مذاكرة الترم الأول - تانية ثانوي أزهر أدبي</p></header>
+<header><h1>💖 بنوتي 💖</h1></header>
 
 <div class="live">
 <div style="background:#ff2e88;color:white;display:inline-block;padding:6px 18px;border-radius:999px">⏰ دلوقتي</div>
@@ -44,7 +38,6 @@ footer{text-align:center;padding:15px;font-weight:bold}
 </div>
 
 <div class="one-card">
-<div class="tag" id="oneTag">💖 ليكي النهاردة</div>
 <h3 id="oneText">...</h3>
 <p id="oneSub"></p>
 <button class="pink" onclick="showOneRandom()">💖 حاجة جديدة</button>
@@ -52,77 +45,57 @@ footer{text-align:center;padding:15px;font-weight:bold}
 
 <h3 style="text-align:center">📚 جدول النهاردة - 3 فترات</h3>
 <table><thead><tr><th>الفترة</th><th>من - إلى</th><th>المادة</th><th>الحالة</th></tr></thead><tbody id="todayTable"></tbody></table>
-
-<div class="tabs">
-<button class="active" onclick="show('mot',this)">🔥 100 جملة</button>
-<button onclick="show('wis',this)">🌟 100 حكمة</button>
-<button onclick="show('quran',this)">📖 آيات الدعم</button>
-</div>
-<div id="list"></div>
 <footer>اتعمل بحب لـ بنوتي 💖</footer>
 
 <script>
-// ===== الجدول الأساسي الصح =====
-// الفترة الأولى 8 ص - 10 ص | الثانية 4 م - 6 م | الثالثة 8 م - 10 م
-// 0=الأحد 1=الاثنين 2=الثلاثاء 3=الأربعاء 4=الخميس 5=الجمعة 6=السبت
 const schedule={
-6:[ // السبت
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"الفترة الأولى + مراجعة محفوظات"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"فقه"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"الفترة الأولى + مراجعة محفوظات"}],
-0:[ // الأحد
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"حديث + حفظ"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"نحو"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"لغة أجنبية أولى"}],
-1:[ // الاثنين
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"تفسير"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"علم نفس"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"تاريخ"}],
-2:[ // الثلاثاء
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"توحيد"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"بلاغة"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"توحيد"}],
-3:[ // الأربعاء
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"أدب ونصوص"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"منطق قديم"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"لغة أجنبية ثانية"}],
-4:[ // الخميس
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"المطالعة والإنشاء"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"عروض وقافية"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"المطالعة والإنشاء"}],
-5:[ // الجمعة
- {s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"قرآن كريم + تفسير"},
- {s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"مراجعة عامة - حل تدريبات"},
- {s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"مراجعة عامة - حل تدريبات"}]
+6:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"الفترة الأولى + مراجعة محفوظات"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"فقه"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"الفترة الأولى + مراجعة محفوظات"}],
+0:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"حديث + حفظ"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"نحو"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"لغة أجنبية أولى"}],
+1:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"تفسير"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"علم نفس"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"تاريخ"}],
+2:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"توحيد"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"بلاغة"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"توحيد"}],
+3:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"أدب ونصوص"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"منطق قديم"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"لغة أجنبية ثانية"}],
+4:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"المطالعة والإنشاء"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"عروض وقافية"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"المطالعة والإنشاء"}],
+5:[{s:"08:00",e:"10:00",label:"الفترة الأولى",sub:"قرآن كريم + تفسير"},{s:"16:00",e:"18:00",label:"الفترة الثانية",sub:"مراجعة عامة - حل تدريبات"},{s:"20:00",e:"22:00",label:"الفترة الثالثة",sub:"مراجعة عامة - حل تدريبات"}]
 };
 const dayNames=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function toMin(t){let a=t.split(":").map(Number);return a[0]*60+a[1]}
+// تحويل 24 لـ 12 ساعة: 08:00 -> 8:00 ص | 16:00 -> 4:00 م | 20:00 -> 8:00 م
+function to12(t){
+let a=t.split(":").map(Number),h=a[0],m=a[1];
+let ap=h>=12?"م":"ص",h12=h%12; if(h12===0) h12=12;
+return h12+":"+(m<10?"0"+m:m)+" "+ap;
+}
+function formatLeft(totalSec){
+let h=Math.floor(totalSec/3600),m=Math.floor((totalSec%3600)/60),s=totalSec%60;
+if(h>0) return "باقي "+h+" ساعة و "+m+" دقيقة و "+s+" ثانية";
+if(m>0) return "باقي "+m+" دقيقة و "+s+" ثانية";
+return "باقي "+s+" ثانية";
+}
 function updateLive(){
 let now=new Date(),day=now.getDay(),mins=now.getHours()*60+now.getMinutes(),secs=now.getSeconds();
-document.getElementById('dateNow').innerText="النهاردة "+dayNames[day]+" - الساعة "+now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
 let today=schedule[day]||[],tbody=document.getElementById('todayTable');tbody.innerHTML='';
 let current=null,next=null;
 today.forEach(c=>{
-let s=toMin(c.s),e=toMin(c.e),isNow=mins>=s&&mins<e;
-if(isNow)current={...c,s,e};
-if(mins<s&&!next)next={...c,s,e};
-let st=isNow?"🟢 دلوقتي":(mins>=e?"✅ خلص":"⏳ جاي");
-tbody.innerHTML+="<tr class='"+(isNow?"active":"")+"'><td>"+c.label+"</td><td>"+c.s+" - "+c.e+"</td><td>"+c.sub+"</td><td>"+st+"</td></tr>";
+let sMin=toMin(c.s),eMin=toMin(c.e),isNow=mins>=sMin&&mins<eMin;
+if(isNow)current={...c,sMin,eMin};
+if(mins<sMin&&!next)next={...c,sMin,eMin};
+let st=isNow?"🟢 دلوقتي":(mins>=eMin?"✅ خلص":"⏳ جاي");
+tbody.innerHTML+="<tr class='"+(isNow?"active":"")+"'><td>"+c.label+"</td><td>"+to12(c.s)+" - "+to12(c.e)+"</td><td>"+c.sub+"</td><td>"+st+"</td></tr>";
 });
 if(current){
-let left=current.e*60-(mins*60+secs),mm=Math.floor(left/60),ss=left%60;
-document.getElementById('liveTitle').innerText="عندك دلوقتي: "+current.sub+" ("+current.label+")";
-document.getElementById('liveTimer').innerText="باقي "+mm+" دقيقة و "+ss+" ثانية";
-document.getElementById('liveNext').innerText=next?"اللي بعدها: "+next.sub+" الساعة "+next.s:"دي آخر فترة النهاردة 💪";
-document.getElementById('prog').style.width=Math.round(((mins-current.s)/(current.e-current.s))*100)+"%";
-document.getElementById('liveMsg').innerText="كملي يا بطلة، قربتي تخلصيها 💖";
+let left=current.eMin*60-(mins*60+secs);
+document.getElementById('liveTitle').innerText="عندك دلوقتي: "+current.sub;
+document.getElementById('liveTimer').innerText=formatLeft(left);
+document.getElementById('liveNext').innerText=next?"اللي بعدها: "+next.sub+" الساعة "+to12(next.s):"دي آخر فترة النهاردة 💪";
+document.getElementById('prog').style.width=Math.round(((mins-current.sMin)/(current.eMin-current.sMin))*100)+"%";
+document.getElementById('liveMsg').innerText="كملي يا بطلة 💖";
 }else if(next){
-let diff=next.s*60-(mins*60+secs),mm=Math.floor(diff/60),ss=diff%60,isBefore=mins<toMin(today[0].s);
-document.getElementById('liveTitle').innerText=isBefore?"لسه مبدأتيش - أول فترة "+today[0].sub:"بريك بين الفترات ☕ - راحة 15-20 دقيقة";
-document.getElementById('liveTimer').innerText="باقي "+mm+" دقيقة و "+ss+" ثانية على "+next.sub;
-document.getElementById('liveNext').innerText="اللي جاي: "+next.sub+" ("+next.label+") الساعة "+next.s;
+let diff=next.sMin*60-(mins*60+secs),isBefore=mins<toMin(today[0].s);
+document.getElementById('liveTitle').innerText=isBefore?"لسه مبدأتيش - أول فترة "+today[0].sub:"بريك بين الفترات ☕";
+document.getElementById('liveTimer').innerText=formatLeft(diff)+" على "+next.sub;
+document.getElementById('liveNext').innerText="اللي جاي: "+next.sub+" ("+next.label+") الساعة "+to12(next.s);
 document.getElementById('prog').style.width="0%";
-document.getElementById('liveMsg').innerText=isBefore?"جهزي نفسك وكوباية حاجة بتحبيها 🦋":"خدي نفس سريع وارجعي 💪";
+document.getElementById('liveMsg').innerText=isBefore?"جهزي نفسك 🦋":"خدي نفس سريع وارجعي 💪";
 }else{
 document.getElementById('liveTitle').innerText="🎉 خلصتي جدول النهاردة يا بطلة";
 document.getElementById('liveTimer').innerText="برافو عليكي 💖";
@@ -131,32 +104,16 @@ document.getElementById('prog').style.width="100%";
 document.getElementById('liveMsg').innerText="افتخري بنفسك النهاردة ✨";
 }}
 setInterval(updateLive,1000);updateLive();
-
-// ===== حاجة واحدة بس عشوائية كل مرة =====
 const mot=["ذاكري النهاردة عشان ترتاحي بكرة","كل صفحة بتذاكريها بتقربك من حلمك","انتِ قدها وقدود","النجاح مش صدفة، النجاح مذاكرة","ابدأي حتى لو بخطوة صغيرة","مفيش مستحيل مع اللي بيذاكر","ركزي ساعة تنجزي أكتر من يوم كامل","حلمك يستاهل تتعبيله","كل تعب النهاردة = فرحة بكرة","انتِ أقوى من الكسل","المذاكرة مش عقاب، دي طريقك للحرية","خليكي فخورة بنفسك كل يوم","اللي بيكمل هو اللي بيوصل","ذاكري بقلبك مش بس بعينك","كل يوم بتذاكري فيه انتِ بتكسبي","متقارنيش نفسك بحد، قارني نفسك بامبارح","النجاح بيحب اللي بيصحى بدري","خديها خطوة خطوة وهتوصلي","انتِ تستاهلي تقدير عالي","مذاكرتك النهاردة هي مستقبلك","لو تعبتي استريحي بس متوقفيش","كل سؤال صعب هيبقى سهل بالتكرار","ثقي في نفسك، انتِ شاطرة","التركيز نص النجاح","اكتبي هدفك قدامك واشتغلي عليه","مفيش حلم بعيد على مجتهدة","ذاكري عشان نفسك مش عشان حد","انتِ بطلة قصتك","كل دقيقة مذاكرة بتفرق","ابدأي وربنا هيبارك","النجاح طعمه أحلى بعد التعب","خليكي ثابتة وهتوصلي","المذاكرة استثمار في نفسك","انتِ تقدري تعملي أي حاجة","متستنيش المزاج، ابدأي والمزاج هييجي","كل صفحة = درجة زيادة","ركزي على هدفك مش على صعوبته","انتِ أقوى من أي امتحان","ذاكري بذكاء مش بس بوقت طويل","نظمي وقتك وهتنجزي ضعف","خليكي إيجابية وهتعدي","كل مجتهد نصيب","لو وقعتي قومي أقوى","النجاح للناس اللي مبتستسلمش","ذاكري النهاردة وافتخري بكرة","انتِ قد أي تحدي","التعب مؤقت والنجاح دائم","خلي حلمك أكبر من كسلك","ابدأي من دلوقتي مش من بكرة","كل يوم فرصة جديدة","ذاكري وحلمي كبير","انتِ تستاهلي الأفضل","مفيش مجهود بيضيع","ركزي، كملي، انجحي","اللي بيذاكر بيوصل","انتِ مميزة ومجتهدة","كل سؤال بتحليه بيعلمك حاجة","خليكي واثقة في ربنا وفي نفسك","المذاكرة بتفتح أبواب","انتِ هتكوني فخورة بنفسك","ذاكري عشان تثبتي لنفسك","كل تعب ليه نتيجة","ابدأي صغير واحلمي كبير","انتِ تقدري تعدي أي مادة","الاستمرارية هي السر","ذاكري النهاردة بضمير","خليكي قد المسؤولية","انتِ أقوى من أي ظرف","كل يوم مذاكرة بيبني مستقبلك","متخافيش من الصعب، واجهيه","ذاكري وانتِ مبتسمة","النجاح بيبدأ من قرار","انتِ بطلة المذاكرة","ركزي على اللي جاي مش اللي فات","كل صفحة بتخلصيها انتصار","ذاكري بحب هتحبي اللي بتذاكريه","انتِ تستاهلي تنجحي بامتياز","مفيش حد أحسن منك، فيه حد بيذاكر أكتر","خليكي انتِ اللي بتذاكر أكتر","التعب النهاردة راحة بكرة","ذاكري وهتشوفي الفرق","انتِ قد حلمك","ابدأي وهتتفاجئي بنفسك","كل مجهود محسوب عند ربنا","ذاكري بتركيز وبدون تشتت","انتِ هتوصلي وهتفرحي أهلك","النجاح مش للناس الكسالى","خليكي من الناس اللي بتوصل","ذاكري، صلي، كملي","انتِ قوية وذكية","كل يوم بتتقدمي خطوة","مفيش مستحيل للي بيحاول","ذاكري النهاردة وارتاحي بعد الامتحان","انتِ هتجيبي أعلى درجة","ثقي إن تعبك مش هيروح","المذاكرة طريق النجاح","انتِ مثال للاجتهاد","كملي، قربتي توصلي","كل ساعة مذاكرة بتقربك من هدفك","ذاكري وافتكري حلمك"];
 const wis=["من جد وجد ومن زرع حصد","العلم نور","اطلب العلم من المهد إلى اللحد","الصبر مفتاح الفرج","لا تؤجل عمل اليوم إلى الغد","الوقت كالسيف إن لم تقطعه قطعك","الاجتهاد يصنع المعجزات","من سار على الدرب وصل","النجاح رحلة وليس محطة","الفشل هو أول خطوة للنجاح","لا يأس مع الحياة","الإرادة تصنع المستحيل","التفاؤل يصنع النجاح","العمل عبادة","القراءة غذاء العقل","المعرفة قوة","ركز تصل","نظم وقتك تنظم حياتك","النجاح يحتاج صبر","لا تستسلم أبدا","التعلم لا ينتهي","الثقة بالنفس أول النجاح","خطط تنجح","الهدف الواضح نصف الطريق","من أراد العلا سهر الليالي","العلم سلاح","بالعلم ترتقي الأمم","لا تقارن نفسك بالآخرين","توكل على الله واجتهد","النجاح ثمرة التعب","الوقت أغلى من الذهب","التركيز يصنع الإنجاز","بالصبر تبلغ ما تريد","لا شيء مستحيل","كن قويا","العلم يبقى والمال يفنى","كن أفضل نسخة من نفسك","النجاح يبدأ منك","اصنع مستقبلك بيدك","استمر ولا تتوقف","بالعزيمة تتحقق الأحلام","النجاح قرار","المثابرة سر النجاح","آمن بنفسك","العلم يصنع المجد","النجاح حليف المجتهدين","لا تنتظر الفرصة اصنعها","الوقت لا يعود","تعلم كل يوم شيئا جديدا","العلم أفضل استثمار","النجاح يستحق التعب","الاجتهاد طريق المجد","اصبر تنل","من سعى وصل","خليك طموح","النجاح للجميع لمن يجتهد","العلم يفتح العقول","التكرار يعلم الشطار","الهدوء يصنع التركيز","كل عثرة درس","لا تخف من الخطأ","الخطأ طريق التعلم","ذاكر بذكاء","كن مجتهدا تكن مميزا","ابدأ بنفسك","النية الصادقة تفتح الأبواب","الدعاء والعمل معا","من طلب العلا جد","استغل وقتك صح","كل دقيقة لها قيمة","لا تضيع وقتك","المذاكرة حياة","العلم حياة القلوب","الإصرار يهزم الصعب","النجاح لا يعرف الكسل","ذاكر لتتعلم لا لتنجح فقط","اجعل هدفك أمامك","لا تنظر للخلف","تقدم كل يوم","التعب اليوم فخر الغد","العلم نور والجهل ظلام","من جد وجد","الطموح لا يعرف حدود","كن صبورا","لا تدع أحدا يحبطك","أنت تستطيع","ذاكر اليوم لتفتخر غدا","من زرع حصد","اعمل بجد","اغتنم شبابك","كن متفائلا","خير الكلام ما قل ودل","قليل دائم خير من كثير منقطع","العقل السليم في الجسم السليم","التعلم في الصغر كالنقش على الحجر","العلم يرفع بيوتا لا عماد لها","الجهل ظلام","كن أنت التغيير الذي تريده","الطموح بلا عمل حلم","اتقن عملك","اسأل تتعلم"];
 const quran=[["إِنَّ مَعَ الْعُسْرِ يُسْرًا","سورة الشرح"],["لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","سورة البقرة"],["وَقُل رَّبِّ زِدْنِي عِلْمًا","سورة طه"],["وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا","سورة العنكبوت"],["إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","سورة البقرة"],["وَلَا تَهِنُوا وَلَا تَحْزَنُوا","سورة آل عمران"],["رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","سورة طه"],["وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى","سورة النجم"],["يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ","سورة المجادلة"],["اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ","سورة العلق"],["لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ","سورة الزمر"],["وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ","سورة هود"],["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","سورة الرعد"],["وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ","سورة الضحى"],["وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","سورة الطلاق"],["إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ","سورة التوبة"],["سَيَجْعَلُ اللَّهُ بَعْدَ عُسْرٍ يُسْرًا","سورة الطلاق"],["وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ","سورة غافر"],["هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ","سورة الزمر"],["فَإِذَا فَرَغْتَ فَانصَبْ","سورة الشرح"],["وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا","سورة الطلاق"],["وَبَشِّرِ الصَّابِرِينَ","سورة البقرة"],["فَاصْبِرْ إِنَّ وَعْدَ اللَّهِ حَقٌّ","سورة الروم"],["إِنَّ رَبِّي لَسَمِيعُ الدُّعَاءِ","سورة إبراهيم"],["وَاللَّهُ الْمُسْتَعَانُ","سورة يوسف"],["إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ","سورة الزمر"],["أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ","سورة الشرح"],["مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ","سورة الضحى"],["وَإِلَىٰ رَبِّكَ فَارْغَب","سورة الشرح"],["فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ","سورة آل عمران"]];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function showOneRandom(){
 let r=Math.random();
-if(r<0.34){
-document.getElementById('oneTag').innerText="🔥 جملة تحفيزية ليكي";
-document.getElementById('oneText').innerText=pick(mot);
-document.getElementById('oneSub').innerText="بنوتي انتِ قدها 💪";
-}else if(r<0.67){
-document.getElementById('oneTag').innerText="🌟 حكمة ليكي";
-document.getElementById('oneText').innerText=pick(wis);
-document.getElementById('oneSub').innerText="خديها قاعدة ليومك ✨";
-}else{
-let a=pick(quran);
-document.getElementById('oneTag').innerText="📖 آية دعم ليكي";
-document.getElementById('oneText').innerText=a[0];
-document.getElementById('oneSub').innerText=a[1]+" 💖";
-}}
-let cur='mot';
-function show(t,btn){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
-function render(){let box=document.getElementById('list');box.innerHTML='';let data=cur==='quran'?quran.map(a=>({t:a[0],s:a[1]})):(cur==='mot'?mot:wis).map(t=>({t}));data.forEach((d,i)=>{let div=document.createElement('div');div.className='card';div.innerHTML="<div>"+d.t+"</div><span>"+(cur==='quran'?d.s:'بنوتي 💖 #'+(i+1))+"</span>";box.appendChild(div)})}
-showOneRandom();render();
+if(r<0.34){document.getElementById('oneText').innerText=pick(mot);document.getElementById('oneSub').innerText="بنوتي انتِ قدها 💪";}
+else if(r<0.67){document.getElementById('oneText').innerText=pick(wis);document.getElementById('oneSub').innerText="خديها قاعدة ليومك ✨";}
+else{let a=pick(quran);document.getElementById('oneText').innerText=a[0];document.getElementById('oneSub').innerText=a[1]+" 💖";}}
+showOneRandom();
 </script>
 </body>
 </html>
